@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UAP/UFO Disclosure Timeline</title>
 <style>
   :root {
@@ -218,6 +219,7 @@
   }
   @media (max-width: 560px) {
     .event-date { font-size: 0.72rem; }
+    .controls { position: static; } /* too tall to pin on a phone */
   }
 </style>
 </head>
@@ -249,7 +251,7 @@
   <div class="empty-state" id="empty">No events match your filters.</div>
 
   <footer>
-    Sources linked per-entry. Government/congressional documents are primary-sourced; whistleblower and media claims are flagged as unverified pending independent confirmation. Last updated: 2026.
+    Sources linked per-entry. Government/congressional documents are primary-sourced; whistleblower and media claims are flagged as unverified pending independent confirmation. Latest entry: <span id="latest-entry"></span>.
   </footer>
 </div>
 
@@ -265,16 +267,16 @@ const CATS = {
 
 const EVENTS = [
 {date:"2017-12-16", title:"NYT reveals AATIP: \"Glowing Auras and Black Money\"", cat:"gov", region:"us", status:"verified",
- desc:"The New York Times (Kean, Blumenthal, Cooper) reveals the Advanced Aerospace Threat Identification Program (AATIP), a ~$22M Pentagon effort (2007–2012) championed by Sen. Harry Reid, run by Luis Elizondo, contracted through Robert Bigelow's AAWSAP. Published with two Navy FLIR videos (\"Gimbal,\" \"GOFAST\").",
+ desc:"The New York Times (Kean, Blumenthal, Cooper) reveals the Advanced Aerospace Threat Identification Program (AATIP), a ~$22M Pentagon effort (2007–2012) championed by Sen. Harry Reid, run by Luis Elizondo, contracted through Robert Bigelow's AAWSAP. Published with two Navy videos (\"FLIR1\" and \"Gimbal\").",
  sources:[["NYT: Glowing Auras and Black Money","https://www.nytimes.com/2017/12/16/us/politics/pentagon-program-ufo-harry-reid.html"],["NYT: 2 Navy Airmen and an Object","https://www.nytimes.com/2017/12/16/us/pentagon-ufo-video.html"]]},
 
 {date:"2017-12-01", title:"Luis Elizondo resigns from DoD, joins To The Stars Academy", cat:"media", region:"us", status:"verified",
  desc:"Elizondo publicly resigns, stating he passed UAP material to Christopher Mellon before leaving. Joins Tom DeLonge's To The Stars Academy (TTSA).",
  sources:[["NYT follow-up: U.F.O.s: Is This All There Is?","https://www.nytimes.com/2017/12/29/science/ufos-aliens-space-travel.html"]]},
 
-{date:"2018-06-01", title:"TTSA releases additional leaked Navy footage", cat:"media", region:"us", status:"verified",
- desc:"To The Stars Academy releases further leaked Navy UAP footage (\"Go Fast,\" \"Gimbal\").",
- sources:[]},
+{date:"2018-03-09", title:"TTSA releases third Navy video, \"Go Fast\"", cat:"media", region:"us", status:"verified",
+ desc:"To The Stars Academy releases \"Go Fast,\" the third Navy UAP video to become public after \"FLIR1\" and \"Gimbal,\" alongside a Washington Post op-ed by TTSA adviser and former defense intelligence official Christopher Mellon. The Navy confirmed the footage as authentic in September 2019.",
+ sources:[["Daily Grail: Third piece of U.S. military UFO footage released","https://www.dailygrail.com/2018/03/third-piece-of-u-s-military-ufo-footage-released-by-tom-delonges-ufo-group/"],["Washington Post: Mellon op-ed","https://www.washingtonpost.com/outlook/the-military-keeps-encountering-ufos-why-doesnt-the-pentagon-care/2018/03/09/242c125c-22ee-11e8-94da-ebf9d112159c_story.html"]]},
 
 {date:"2019-09-18", title:"Navy officially confirms authenticity of the 3 leaked UAP videos", cat:"gov", region:"us", status:"verified",
  desc:"Navy spokesman Joseph Gradisher confirms to The Black Vault and NBC News that the three videos leaked by TTSA/NYT in 2017–2018 (FLIR1, Gimbal, GoFast) are authentic U.S. Navy footage, officially classifying the objects as \"unidentified aerial phenomena.\" Gradisher notes the footage was never actually authorized for public release.",
@@ -288,17 +290,17 @@ const EVENTS = [
  desc:"President Trump confirms he received a briefing on Navy UAP sightings.",
  sources:[["Politico","https://www.politico.com/story/2019/06/15/trump-says-he-doesnt-particularly-believe-ufo-reports-1365848"]]},
 
-{date:"2019-08-01", title:"UAP Task Force (UAPTF) stood up; Jay Stratton named first director", cat:"gov", region:"us", status:"verified",
- desc:"Navy's Unidentified Aerial Phenomena Task Force established within Office of Naval Intelligence. Jay Stratton named first director.",
- sources:[]},
+{date:"2020-08-04", title:"Pentagon establishes the UAP Task Force (UAPTF), led by the Navy", cat:"gov", region:"us", status:"verified",
+ desc:"Deputy Secretary of Defense David Norquist approves the Unidentified Aerial Phenomena Task Force to detect, analyze and catalog UAP that could threaten national security; the Pentagon announces it on August 14, 2020. It formalized an earlier effort within the Office of Naval Intelligence. Jay Stratton served as its first director.",
+ sources:[["DoD/Navy release: Establishment of UAP Task Force","https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/2314280/establishment-of-unidentified-aerial-phenomena-task-force/"],["Liberation Times: Jay Stratton, creator and former director of the UAPTF","https://liberationtimes.squarespace.com/home/the-pentagons-highest-ranking-ufo-hunter-steps-out-of-the-shadows-to-highlight-his-work-on-the-ufo-topic"]]},
 
 {date:"2020-04-27", title:"Pentagon formally releases 3 Navy UAP videos", cat:"gov", region:"us", status:"verified",
  desc:"DoD officially releases \"FLIR1,\" \"Gimbal,\" and \"GOFAST\" to clear up questions about authenticity of previously leaked footage.",
  sources:[["CBS News","https://www.cbsnews.com/news/pentagon-videos-unidentied-aerial-phenomena-ufo/"]]},
 
 {date:"2020-12-27", title:"FY2021 Intelligence Authorization Act mandates UAP assessment", cat:"leg", region:"us", status:"verified",
- desc:"Congress mandates ODNI/DoD deliver a public intelligence assessment on UAP within 180 days.",
- sources:[]},
+ desc:"The Act is signed into law as part of Public Law 116-260. The accompanying Senate Intelligence Committee report directs the DNI, in consultation with the Secretary of Defense, to deliver an unclassified UAP report within 180 days of enactment, which led to the June 2021 Preliminary Assessment.",
+ sources:[["Senate Intelligence Committee: FY2021 IAA (Division W)","https://www.intelligence.senate.gov/2020/12/27/legislation-intelligence-authorization-act-fiscal-year-2021-division-w-consolidated-appropriations/"],["Senate Report 116-233, \"Advanced Aerial Threats\"","https://www.govinfo.gov/content/pkg/CRPT-116srpt233/html/CRPT-116srpt233.htm"]]},
 
 {date:"2021-06-25", title:"ODNI delivers \"Preliminary Assessment: Unidentified Aerial Phenomena\"", cat:"gov", region:"us", status:"verified",
  desc:"144 incidents (2004–2021) reviewed; only 1 resolved. No evidence of foreign-adversary technology or alien origin — but no explanation for most cases. Deputy SecDef Kathleen Hicks directs formalization of UAPTF into a permanent office.",
@@ -314,7 +316,7 @@ const EVENTS = [
 
 {date:"2022-06-09", title:"NASA announces independent UAP study team", cat:"gov", region:"us", status:"verified",
  desc:"NASA announces formation of an external independent study team to assess how the agency can scientifically contribute to UAP understanding.",
- sources:[]},
+ sources:[["NASA Science: UAP","https://science.nasa.gov/uap/"]]},
 
 {date:"2022-07-20", title:"AARO established, replacing UAPTF", cat:"gov", region:"us", status:"verified",
  desc:"DoD establishes the All-domain Anomaly Resolution Office (AARO); Dr. Sean Kirkpatrick named director. Jay Stratton retires as UAPTF winds down.",
@@ -330,7 +332,7 @@ const EVENTS = [
 
 {date:"2023-05-31", title:"NASA UAP study team holds first public meeting", cat:"gov", region:"us", status:"verified",
  desc:"NASA's independent UAP study team holds its first public session.",
- sources:[]},
+ sources:[["NASA Science: UAP (notice of public meeting)","https://science.nasa.gov/uap/"]]},
 
 {date:"2023-06-05", title:"NewsNation/Coulthart interviews David Grusch", cat:"media", region:"us", status:"unverified",
  desc:"Ross Coulthart's NewsNation interview with former intelligence officer David Grusch becomes the proximate trigger for the July 2023 House Oversight hearing. Grusch alleges a multi-decade secret UAP crash-retrieval and reverse-engineering program.",
@@ -350,19 +352,19 @@ const EVENTS = [
 
 {date:"2023-08-31", title:"AARO launches public website", cat:"gov", region:"us", status:"verified",
  desc:"AARO launches aaro.mil as its public-facing website.",
- sources:[]},
+ sources:[["The Debrief: AARO launches its official website","https://thedebrief.org/uap/the-all-domain-anomaly-resolution-office-has-finally-launched-its-official-website-heres-whats-missing"],["AARO website","https://www.aaro.mil/"]]},
 
 {date:"2023-09-14", title:"NASA releases UAP Independent Study Team final report", cat:"gov", region:"us", status:"verified",
  desc:"Final report recommends NASA play a larger role using its data/tooling to study UAP scientifically; finds no evidence of non-human intelligence. NASA names Mark McInerney first Director of UAP Research.",
  sources:[["Final report (PDF)","https://science.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf"],["NASA press release","https://www.nasa.gov/news-release/update-nasa-shares-uap-independent-study-report-names-director/"]]},
 
-{date:"2023-10-15", title:"ODNI/DoD FY2023 annual report: 801 total UAP reports", cat:"gov", region:"us", status:"verified",
- desc:"Annual report to Congress tallies 801 cumulative UAP reports.",
- sources:[]},
+{date:"2023-10-18", title:"ODNI/DoD FY2023 annual report: 801 total UAP reports", cat:"gov", region:"us", status:"verified",
+ desc:"The annual report to Congress says AARO had received 801 UAP reports in total as of April 30, 2023, including 291 new ones in the period from August 31, 2022.",
+ sources:[["ODNI: 2023 Consolidated Annual Report on UAP","https://archive.dni.gov/index.php/newsroom/reports-publications/reports-publications-2023/3733-2023-consolidated-annual-report-on-unidentified-anomalous-phenomena"],["Full report (PDF)","https://www.aaro.mil/Portals/136/PDFs/UNCLASSIFIED-FY23_Consolidated_Annual_Report_on_UAP-Oct_25_2023_1236.pdf"],["DefenseScoop","https://defensescoop.com/2023/10/18/dods-all-domain-anomaly-resolution-office-is-now-investigating-more-than-800-uap-cases/"]]},
 
 {date:"2023-10-31", title:"AARO launches secure whistleblower reporting mechanism", cat:"gov", region:"us", status:"verified",
  desc:"Secure channel opened for current/former government personnel with direct knowledge of alleged UAP programs.",
- sources:[]},
+ sources:[["DefenseScoop: DOD invites personnel and contractors to report UAP activity via new portal","https://defensescoop.com/2023/10/31/dod-invites-past-and-present-military-personnel-and-contractors-to-report-uap-activity-via-new-portal/"]]},
 
 {date:"2023-12-01", title:"Coulthart receives \"Bent Spoon Award\" / Media Watch criticism", cat:"media", region:"world", status:"unverified",
  desc:"Australian Skeptics award Ross Coulthart their 2023 Bent Spoon Award for uncritical reporting on alleged government UFO cover-ups; ABC's Media Watch separately questions his evidentiary standards.",
@@ -373,12 +375,9 @@ const EVENTS = [
  sources:[["Overview — legalclarity.org","https://legalclarity.org/uap-briefings-hearings-aaro-and-the-disclosure-act/"],["Wikipedia summary","https://en.wikipedia.org/wiki/Unidentified_Anomalous_Phenomena_Disclosure_Act"]]},
 
 {date:"2024-03-08", title:"AARO Historical Record Report Volume I released", cat:"gov", region:"us", status:"verified",
- desc:"Reviews U.S. government UAP involvement 1945–Oct 2023. Finds no verifiable evidence of extraterrestrial technology, reverse-engineering programs, or recovered craft.",
- sources:[["DoD statement","https://www.war.gov/News/Releases/Release/Article/3700894/statement-by-pentagon-press-secretary-maj-gen-pat-ryder-on-the-historical-recor/"],["Full report (PDF)","https://media.defense.gov/2024/Mar/08/2003409233/-1/-1/0/DOPSR-2024-0263-AARO-HISTORICAL-RECORD-REPORT-VOLUME-1-2024.PDF"]]},
+ desc:"Reviews U.S. government UAP involvement 1945–Oct 2023. Finds no verifiable evidence of extraterrestrial technology, reverse-engineering programs, or recovered craft. A promised Volume II, covering research through April 15, 2024, has not been published: AARO's official reports page listed only Volume I as of December 31, 2026.",
+ sources:[["AARO: Congressional/Press Products (reports list)","https://www.aaro.mil/Congressional-Press-Products/"], ["DoD statement","https://www.war.gov/News/Releases/Release/Article/3700894/statement-by-pentagon-press-secretary-maj-gen-pat-ryder-on-the-historical-recor/"],["Full report (PDF)","https://media.defense.gov/2024/Mar/08/2003409233/-1/-1/0/DOPSR-2024-0263-AARO-HISTORICAL-RECORD-REPORT-VOLUME-1-2024.PDF"]]},
 
-{date:"2024-04-15", title:"AARO Historical Record Report Volume II delivered", cat:"gov", region:"us", status:"verified",
- desc:"Second volume covering findings from interviews/research Nov 2023–Apr 2024, per FY23 NDAA §6802 mandate.",
- sources:[]},
 
 {date:"2024-08-20", title:"Book: Luis Elizondo's \"Imminent\" published", cat:"book", region:"us", status:"verified",
  desc:"Elizondo's memoir \"Imminent: Inside the Pentagon's Hunt for UFOs\" (William Morrow/HarperCollins) debuts #1 on the NYT bestseller list.",
@@ -394,7 +393,7 @@ const EVENTS = [
 
 {date:"2024-11-19", title:"Kosloski testifies to Senate Armed Services Subcommittee", cat:"leg", region:"us", status:"verified",
  desc:"AARO director Jon Kosloski delivers statement for the record and briefing to the Senate Armed Services Subcommittee on Emerging Threats and Capabilities.",
- sources:[]},
+ sources:[["Senate Armed Services Committee: hearing page","https://www.armed-services.senate.gov/hearings/to-receive-testimony-on-the-activities-of-the-all-domain-anomaly-resolution-office"],["Hearing transcript","https://www.armed-services.senate.gov/download/11-19-24_-sub---transcript"]]},
 
 {date:"2025-01-27", title:"NewsNation/CW special: \"Hunting UFOs: The Crash Retrieval Whistleblower\"", cat:"media", region:"us", status:"unverified",
  desc:"Ross Coulthart-hosted special features a new Air Force veteran whistleblower claiming direct knowledge of a crash-retrieval program, with alleged never-before-seen recovery video.",
@@ -448,9 +447,9 @@ const EVENTS = [
  desc:"Filmmaker James Fox hosts a National Press Club event bringing forward Brazilian witnesses and medical professionals connected to the 1996 Varginha incident, alleging a UFO crash and recovery of a non-human being, with claims of U.S. involvement in retrieving materials from the site. Calls for whistleblower protections and transparency.",
  sources:[["National Press Club event listing","https://www.press.org/events/uap-ufo-press-conference"],["Video coverage","https://www.youtube.com/watch?v=ldW_sU-w1A4"]]},
 
-{date:"2026-06-03", title:"Jay Stratton announces memoir", cat:"book", region:"us", status:"verified",
- desc:"Former UAPTF director Jay Stratton announces \"Out of the Shadows,\" saying he will \"break my silence\" on his government UAP investigations.",
- sources:[]},
+{date:"2026-06-03", title:"Jay Stratton announces memoir", cat:"book", region:"us", status:"unverified",
+ desc:"Former UAPTF director Jay Stratton announces \"Out of the Shadows,\" to be published by HarperCollins on October 13, 2026, saying he will \"break my silence\" on his government UAP investigations.",
+ sources:[["Jay Stratton on X","https://x.com/jaystratton/status/2062157735425130814"],["Deadline: release date and title unveiled","https://deadline.com/2026/06/jay-stratton-memoir-release-date-title-unveiled-1236938677/"]]},
 
 {date:"2026-06-12", title:"PURSUE Release 03", cat:"pursue", region:"us", status:"verified",
  desc:"Third tranche of declassified UAP files published to war.gov/ufo.",
@@ -464,9 +463,9 @@ const EVENTS = [
  desc:"Fifth tranche of declassified UAP files published to war.gov/ufo. Rolling releases continue \"every few weeks.\"",
  sources:[["Announcement","https://www.war.gov/News/Releases/Release/Article/4565994/department-of-war-publishes-fifth-release-of-unidentified-anomalous-phenomena-f/"]]},
 
-{date:"2026-09-01", title:"TV series based on Stratton's memoir announced", cat:"book", region:"us", status:"verified",
- desc:"Dan Farah (director of The Age of Disclosure), who holds film/TV rights, announces a scripted series based on Jay Stratton's forthcoming memoir.",
- sources:[]},
+{date:"2026-09-24", title:"TV series based on Stratton's memoir announced", cat:"book", region:"us", status:"unverified",
+ desc:"Terence Winter (\"Boardwalk Empire\") and Dan Farah (director of The Age of Disclosure) announce they are developing a scripted series based on Jay Stratton's forthcoming memoir \"Out of the Shadows.\"",
+ sources:[["Variety","https://variety.com/2026/tv/news/terence-winter-dan-farah-uap-memoir-out-of-the-shadows-1236874218/"],["Deadline","https://deadline.com/2026/09/terence-winter-jay-stratton-out-of-the-shadows-tv-series-1237112244/"]]},
 
 {date:"2026-09-18", title:"PURSUE Release 06 — largest disclosure to date (AAWSAP/DIRD corpus)", cat:"pursue", region:"us", status:"verified",
  desc:"Sixth and largest tranche to date: 75 files (59 PDFs, 15 videos, 1 audio). First publication of the complete AAWSAP/BAASS contract file (7 contract records, DOW-UAP-D110–D116) together with the full 37-document Defense Intelligence Reference Document (DIRD) series (D117–D153) covering warp drives, traversable wormholes, antigravity, metamaterials, negative-mass propulsion, and quantum-vacuum energy — the technical library central to the UAP-disclosure debate since 2017. Also includes contemporary DoW mission reports on 2022 Iraq and 2025 Middle East UAP encounters, the program's first local-law-enforcement submission (a 2023 Colorado orb sighting), Project Blue Book-era files on the 1952 Tremonton, Utah film, and an Edward Ruppelt 1952 ATIC presentation transcript. Database total after this release: 450 files across six tranches.",
@@ -616,9 +615,6 @@ const EVENTS = [
  desc:"Congressman Eric Burlison (MO-07) announced in an official press release that U.S. Air Force veteran and UAP whistleblower Jake Barber had joined his office as a senior adviser on unidentified anomalous phenomena, assisting with congressional investigations, witness engagement, and efforts to independently verify UAP-related evidence. Barber went public in January 2025 in an interview with Ross Coulthart describing firsthand involvement in UAP-recovery operations, including an egg-shaped object, and later co-founded Skywatcher, which claimed it could summon UAP but never published independently verified results. The hire places a crash-retrieval claimant inside a congressional office, the role David Grusch previously held, as Burlison's UAP Disclosure Act, which would create an independent records review board, heads into conference as part of the FY2027 National Defense Authorization Act.",
  sources:[["Burlison House press release (Nov 18, 2026)","https://burlison.house.gov/media/press-releases/burlison-names-uap-whistleblower-jake-barber-senior-adviser"],["Milky Way News: UFO whistleblower Jake Barber joins Burlison's staff in Congress","https://milkywaynews.com/article/ufo-whistleblower-jake-barber-joins-burlison-congress"],["UAPDrop: Barber outlines evidence-first UAP strategy as senior adviser","https://www.uapdrop.com/l/view/DWfPFk81VLM.html"]]},
 
-{date:"2026-11-17", title:"Ross Coulthart films a CE5 \"summoning\" experiment at Barwon Heads on Bass Strait for NewsNation's Reality Check", cat:"media", region:"world", status:"unverified",
- desc:"NewsNation released a Reality Check episode in which special correspondent Ross Coulthart travelled to Barwon Heads in southern Victoria, Australia, to observe the group Whitehawk Psionics attempt CE5, or neuromeditative signaling, in an effort to invite anomalous \"golden orbs\" to appear over Bass Strait. The team used LeoLabs satellite tracking, Stellarium and FlightRadar to screen out satellites, planets, aircraft and drones, and members reported bodily sensations during contact attempts, but the filmed attempt produced no confirmed orb sighting and the segment offered no scientific demonstration that intention can attract objects. The location was chosen partly for its proximity to the 1978 disappearance of pilot Frederick Valentich over Bass Strait.",
- sources:[["NewsNation Reality Check: The UFO summoning experiment (iHeart, Nov 17, 2026)","https://www.iheart.com/podcast/1313-reality-check-with-ross-c-292306117/episode/the-ufo-summoning-experiment-what-ross-350240194/"],["International Business Times UK: UAP experts attempt to make a beacon and summon orbs near Bass Strait","https://www.ibtimes.co.uk/uap-experts-attempt-make-beacon-summon-orbs-near-site-infamous-bass-strait-mystery-1833156"],["UAPDrop: Whitehawk Psionics tests CE5 UFO summoning claims at Bass Strait","https://www.uapdrop.com/l/view/DttajyxHFN4.html"]]},
 
 {date:"2026-11-20", title:"Department of War publishes PURSUE Release 08: 43 files including a 2020 warship infrared video, the BAASS Ten-Month Report and Kelly Johnson's complete 1953 Lockheed saucer report", cat:"pursue", region:"us", status:"verified",
  desc:"The Department of War posted the eighth tranche of records under the Presidential Unsealing and Reporting System for UAP Encounters at war.gov/UFO, 28 days after Release 07. Chief Pentagon Spokesman Sean Parnell said the Department will continue releasing files on a rolling basis and that agency partners are already working on the next tranche. Per the portal's database the release comprises 43 files -- 40 documents and 3 videos submitted by U.S. Central Command running 20, 54 and 13 seconds -- taking the public PURSUE corpus from 478 to 521 records; the headline clip is a 2020 infrared sequence from a ship in the Middle East showing a small bright circular object crossing past the vessel, which a Pentagon official said carried no further information because the Department is offering no assessment of individual files. The tranche also contains the first official acknowledgement of the 538-page BAASS Ten-Month Report delivered to the Defense Intelligence Agency in July 2009, which describes a planned 5,000-square-foot underground vault with three-foot-thick walls for storing \"exotic material or tissue,\" the first complete government copy of Lockheed Skunk Works founder Clarence \"Kelly\" Johnson's 1953 report on a black elliptical object seen from his Agoura, California ranch and corroborated by a Lockheed flight-test crew, two 1952 CIA Office of Scientific Intelligence records on \"flying saucers,\" and an unresolved 2023 North American radar detection.",
@@ -1010,7 +1006,10 @@ function render() {
         ${sourcesHtml}
       </div>
     `;
-    card.addEventListener('click', () => card.classList.toggle('open'));
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return; // following a source link shouldn't collapse the card
+      card.classList.toggle('open');
+    });
     timelineEl.appendChild(card);
     if (visible) shown++;
   });
@@ -1018,6 +1017,10 @@ function render() {
   counterEl.textContent = `${shown} / ${EVENTS.length} events`;
   emptyEl.style.display = shown === 0 ? 'block' : 'none';
 }
+
+// footer date follows the newest entry
+document.getElementById('latest-entry').textContent =
+  fmtDate(EVENTS.reduce((max, ev) => ev.date > max ? ev.date : max, ''));
 
 // deep-link support
 window.addEventListener('DOMContentLoaded', () => {
